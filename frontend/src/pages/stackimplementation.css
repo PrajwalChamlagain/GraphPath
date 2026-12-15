@@ -1,0 +1,37 @@
+
+.stack-page {
+  text-align: center;
+  padding: 30px;
+}
+
+.stack-page input {
+  padding: 10px;
+  margin: 10px;
+}
+
+.stack-page button {
+  padding: 10px 20px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.stack-box {
+  margin: 20px auto;
+  width: 250px;
+  min-height: 200px;
+  border: 2px solid black;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px;
+  gap: 5px;
+}
+
+.stack-item {
+  width: 180px;
+  padding: 12px;
+  background-color: lightblue;
+  border: 1px solid black;
+  font-weight: bold;
+}
