@@ -5,48 +5,42 @@ import Queue from "../datastructure/queue.js"
                     BFS IMPLEMETATION 
                         USING QUEUE     */
 
-function BFS(graph , start)
-{
-    const steps = [];// To note down the each steps
-
-    /*Inserting the capacity(length) to the constructor*/
-    const queue = new Queue(
-        Object.keys(graph).length
-    )
-
-    const visited = new Set(); // Needed to mark the visited vertex
-
+function BFS(graph, start) {
+    const steps = [];
+    const vertices = Object.keys(graph);
+    const queue = new Queue(vertices.length);
+    const visited = new Set([start]);
     const traversal = [];
+    const previous = { [start]: null };
 
     queue.enqueue(start);
-    visited.add(start);
 
-    while(!queue.isEmpty()){
-
-        const current  = queue.dequeue(); //POP OUT THE VALUE TO CHECK
-
+    while (!queue.isEmpty()) {
+        const current = queue.dequeue();
         traversal.push(current);
 
-        for(const neighbour of graph[current])
-        {
-            if(!visited.has(neighbour))
-            {
+        for (const neighbour of graph[current] ?? []) {
+            if (!visited.has(neighbour)) {
                 visited.add(neighbour);
+                previous[neighbour] = current;
                 queue.enqueue(neighbour);
             }
         }
-    }
+
+        // Capture the state after processing this vertex for visualization.
         steps.push({
-            current: current,
-            neighbors: graph[current],
+            current,
+            neighbors: graph[current] ?? [],
             visited: [...visited],
-            queue: queue.arr.slice(0, queue.size)
+            queue: queue.arr.slice(0, queue.size),
         });
+    }
 
     return {
-        traversal , steps
-     } ;
-
+        traversal,
+        steps,
+        previous,
+    };
 }
 
 export default BFS

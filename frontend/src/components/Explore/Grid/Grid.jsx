@@ -3,30 +3,16 @@ import { useState } from "react";
 import GridCell from "./GridCell";
 import "./Grid.css";
 
-const ROWS = 12;
-const COLS = 12;
-
-const createInitialGrid = () => {
-  return Array.from({ length: ROWS }, (_, row) =>
-    Array.from({ length: COLS }, (_, col) => ({
-      row,
-      col,
-      isWall: false,
-      isStart: false,
-      isEnd: false,
-      isVisited: false,
-      isPath: false,
-      distance: Infinity,
-      previousNode: null,
-    }))
-  );
-};
-
-function Grid() {
-  const [grid, setGrid] = useState(createInitialGrid);
+function Grid({grid,setGrid,mode,start,end,setStart,setEnd,isRunning}) {
+  
   const [isPointerPressed, setIsPointerPressed] = useState(false);
 
+    /* ADDING THE WALL */
+
   const toggleWall = (row, col) => {
+
+    if (grid[row][col].isStart || grid[row][col].isEnd) return;
+
     setGrid((previousGrid) =>
       previousGrid.map((gridRow, rowIndex) =>
         gridRow.map((cell, colIndex) => {
@@ -43,15 +29,86 @@ function Grid() {
     );
   };
 
-  const handlePointerDown = (event, cell) => {
-    event.preventDefault();
+  /* UPDATE THE WALL */
 
-    setIsPointerPressed(true);
-    toggleWall(cell.row, cell.col);
-  };
+const updateCell = (row, col, updates) => {
+
+        setGrid(previousGrid =>
+            previousGrid.map((gridRow, rowIndex) =>
+                gridRow.map((cell, colIndex) => {
+
+                    if (rowIndex === row && colIndex === col) {
+                        return {
+                            ...cell,
+                            ...updates
+                        };
+                    }
+
+                    return cell;
+                })
+            )
+        );
+    };
+
+      /*START POINT */
+
+ const selectStart = (row, col) => {
+
+        if (end && end.row === row && end.col === col) return;
+
+        if (grid[row][col].isWall) return;
+
+        // Remove previous start marker
+        if (start) {
+            updateCell(start.row, start.col, {
+                isStart: false
+            });
+        }
+        updateCell(row, col, {
+            isStart: true
+        });
+
+        setStart({ row, col });
+    };
+
+
+    /* END POINT */
+    const selectEnd = (row, col) => {
+
+        if (start && start.row === row && start.col === col) return;
+
+        if (grid[row][col].isWall) return;
+
+        if (end) {
+            updateCell(end.row, end.col, {
+                isEnd: false
+            });
+        }
+        updateCell(row, col, {
+            isEnd: true
+        });
+
+        setEnd({ row, col });
+    };
+/* CONTROL OF THE GRID  */
+const handlePointerDown = (event, cell) => {
+    event.preventDefault();
+    if (isRunning) return;
+
+    if (mode === "wall") {
+        setIsPointerPressed(true);
+        toggleWall(cell.row, cell.col);
+    } 
+    else if (mode === "start") {
+        selectStart(cell.row, cell.col);
+    } 
+    else if (mode === "end") {
+        selectEnd(cell.row, cell.col);
+    }
+};
 
   const handlePointerEnter = (event, cell) => {
-    if (!isPointerPressed) return;
+    if (!isPointerPressed || mode!=="wall" || isRunning) return;
 
     toggleWall(cell.row, cell.col);
   };
@@ -61,6 +118,7 @@ function Grid() {
   };
 
   return (
+
     <div
       className="grid-container"
       onPointerUp={handlePointerUp}
@@ -68,8 +126,7 @@ function Grid() {
       onPointerCancel={handlePointerUp}
     >
       <div className="pathfinding-grid">
-        {grid.map((row, rowIndex) =>
-          row.map((cell) => (
+        {grid.map((row, rowIndex) => row.map((cell) => (
             <GridCell
               key={`${cell.row}-${cell.col}`}
               cell={cell}
@@ -82,5 +139,6 @@ function Grid() {
     </div>
   );
 }
+
 
 export default Grid;
