@@ -1,14 +1,5 @@
-import './App.css'
+import Home from './pages/Home'
 
-function App() {
-  return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-      <h1 className="text-5xl font-bold text-white">
-        GraphPath
-        <span className="text-blue-500">.</span>
-      </h1>
-    </div>
-  )
+export default function App() {
+  return <Home />
 }
-
-export default App
