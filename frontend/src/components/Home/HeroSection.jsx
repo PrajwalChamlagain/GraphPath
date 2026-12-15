@@ -1,3 +1,5 @@
+
+import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, Zap } from 'lucide-react'
 import GraphIllustration from './GraphIllustration'
 
@@ -41,8 +43,8 @@ export default function HeroSection() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#algorithms"
+            <Link
+              to="/explore"
               className="font-body group inline-flex items-center gap-2 rounded-full bg-[#7B55B8] px-7 py-3.5 text-base font-medium text-white shadow-[0_6px_18px_rgba(137,99,199,0.28)] transition-all hover:bg-[#6B46A6] hover:shadow-[0_8px_22px_rgba(137,99,199,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8963C7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF9F3]"
             >
               Explore Now
@@ -51,7 +53,8 @@ export default function HeroSection() {
                 className="transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
-            </a>
+            </Link>
+
             <a
               href="#features"
               className="font-body inline-flex items-center gap-2 rounded-full border border-[#D9CCC1] bg-transparent px-6 py-3.5 text-sm font-medium text-[#30202F] transition-colors hover:border-[#8963C7]/60 hover:bg-[#F3ECFB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8963C7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF9F3]"
