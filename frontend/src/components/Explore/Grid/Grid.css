@@ -41,6 +41,31 @@
   border-color: #a58ebd;
 }
 
+.grid-cell.visited {
+  background-color: #a8d8ee;
+  border-color: #73b9d8;
+}
+
+.grid-cell.current {
+  background-color: #53a9cf;
+  border-color: #2e85ac;
+}
+
+.grid-cell.path {
+  background-color: #f5ce63;
+  border-color: #d8ae37;
+}
+
+.grid-cell.start {
+  background-color: #4caf70;
+  border-color: #328a55;
+}
+
+.grid-cell.end {
+  background-color: #e16d6d;
+  border-color: #bd4f4f;
+}
+
 @media (max-width: 600px) {
   .grid-container {
     padding: 12px;
