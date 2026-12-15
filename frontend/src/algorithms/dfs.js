@@ -1,0 +1,40 @@
+import Queue from "../datastructure/queue.js"
+
+
+                /*
+                    BFS IMPLEMETATION 
+                        USING QUEUE     */
+
+function BFS(graph , start)
+{
+    /*Inserting the capacity(length) to the constructor*/
+    const queue = new Queue(
+        Object.keys(graph).length
+    )
+
+    const visited = new Set(); // Needed to mark the visited vertex
+
+    const traversal = [];
+
+    queue.enqueue(start);
+    visited.add(start);
+
+    while(!queue.isEmpty()){
+
+        const current  = queue.dequeue(); //POP OUT THE VALUE TO CHECK
+
+        traversal.push(current);
+
+        for(const neighbour of graph[current])
+        {
+            if(!visited.has(neighbour))
+            {
+                visited.add(neighbour);
+                queue.enqueue(neighbour);
+            }
+        }
+    }
+
+    return traversal;
+
+}

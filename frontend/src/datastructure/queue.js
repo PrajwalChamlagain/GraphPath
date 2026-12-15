@@ -1,4 +1,3 @@
-
 class Queue {
     constructor(capacity) {
         this.capacity = capacity;
@@ -46,7 +45,6 @@ class Queue {
         if (this.isEmpty()) {
             return -1;
         }
-
         return this.arr[0];
     }
 }
