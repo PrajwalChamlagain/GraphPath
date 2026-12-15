@@ -1,0 +1,179 @@
+
+.queueHeader {
+    width: 90%;
+    margin: 35px auto 20px;
+    padding: 15px 25px;
+    background-color: #ffffff;
+    border-bottom: 2px solid #171717;
+    box-sizing: border-box;
+}
+
+.queueHeader h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #171717;
+    letter-spacing: -0.5px;
+}
+
+@media (max-width: 650px) {
+    .queueHeader {
+        width: 95%;
+    }
+
+    .queueHeader h1 {
+        font-size: 23px;
+    }
+}
+
+
+
+.Queue_Container {
+    display: flex;
+    gap: 25px;
+    width: 90%;
+    min-height: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #f5f5f5;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    color: #171717;
+    box-sizing: border-box;
+}
+
+
+.Queue_Controls {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 250px;
+    padding: 22px;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+
+.Queue_Controls label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #171717;
+}
+
+
+.Queue_Controls input {
+    padding: 12px;
+    border: 1px solid #d4d4d4;
+    border-radius: 6px;
+    outline: none;
+    background-color: #fafafa;
+    color: #171717;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+}
+
+.Queue_Controls input:focus {
+    border-color: #171717;
+}
+
+
+.Queue_Controls button {
+    padding: 12px;
+    border: 1px solid #171717;
+    border-radius: 6px;
+    background-color: #171717;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.Queue_Controls button:hover {
+    background-color: #404040;
+    border-color: #404040;
+}
+
+
+.Queue_Display {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+
+.Queue_Elements {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+
+    /* New styling */
+    border: 2px solid #171717;
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 105px;
+    box-sizing: border-box;
+}
+
+.Queue_Item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+
+.Queue_Pointer {
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: 900;
+    color: #171717;
+    line-height: 1;
+}
+
+
+.Queue_Box {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #171717;
+    border-radius: 8px;
+    background-color: white;
+    color: #171717;
+    font-size: 20px;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+
+@media (max-width: 650px) {
+    .Queue_Container {
+        flex-direction: column;
+        width: 95%;
+    }
+
+    .Queue_Controls {
+        width: auto;
+    }
+
+    .Queue_Display {
+        min-height: 250px;
+    }
+}

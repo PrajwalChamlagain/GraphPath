@@ -7,6 +7,8 @@ import Queue from "../datastructure/queue.js"
 
 function BFS(graph , start)
 {
+    const steps = [];// To note down the each steps
+
     /*Inserting the capacity(length) to the constructor*/
     const queue = new Queue(
         Object.keys(graph).length
@@ -34,11 +36,20 @@ function BFS(graph , start)
             }
         }
     }
+        steps.push({
+            current: current,
+            neighbors: graph[current],
+            visited: [...visited],
+            queue: queue.arr.slice(0, queue.size)
+        });
 
-    return traversal;
+    return {
+        traversal , steps
+     } ;
 
 }
 
+export default BFS
 /*
         TEST
 const graph = {
