@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+.explore-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fcf8f3;
+  padding: 24px;
+}

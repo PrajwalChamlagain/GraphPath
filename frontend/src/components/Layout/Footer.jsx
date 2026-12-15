@@ -1,11 +1,12 @@
+
+import { Link } from 'react-router-dom'
 import Logo from './Logo'
 
-// Set this to your repository URL when you have it. Left empty on purpose.
 const GITHUB_URL = 'https://github.com/RiddhamAcharya/GraphPath'
 
 const FOOTER_LINKS = [
   { label: 'Home', href: '#top' },
-  { label: 'Explore', href: '#algorithms' },
+  { label: 'Explore', href: '/explore' },
   { label: 'Learn', href: '#features' },
   { label: 'Compare', href: '#features' },
 ]
@@ -35,15 +36,25 @@ export default function Footer() {
             <h3 className="font-body text-xs font-semibold uppercase tracking-wider text-[#30202F]">
               Navigate
             </h3>
+
             <ul className="mt-4 space-y-2.5">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="font-body text-sm text-[#6E5F6B] transition-colors hover:text-[#8963C7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8963C7]"
-                  >
-                    {link.label}
-                  </a>
+                  {link.label === 'Explore' ? (
+                    <Link
+                      to="/explore"
+                      className="font-body text-sm text-[#6E5F6B] transition-colors hover:text-[#8963C7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8963C7]"
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={link.href}
+                      className="font-body text-sm text-[#6E5F6B] transition-colors hover:text-[#8963C7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8963C7]"
+                    >
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -53,6 +64,7 @@ export default function Footer() {
             <h3 className="font-body text-xs font-semibold uppercase tracking-wider text-[#30202F]">
               Project
             </h3>
+
             <a
               href={GITHUB_URL || '#about'}
               {...(GITHUB_URL ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
