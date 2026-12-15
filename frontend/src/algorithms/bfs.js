@@ -27,7 +27,7 @@ function BFS(graph, start) {
             }
         }
 
-        // Capture the state after processing this vertex for visualization.
+    
         steps.push({
             current,
             neighbors: graph[current] ?? [],
@@ -44,18 +44,3 @@ function BFS(graph, start) {
 }
 
 export default BFS
-/*
-        TEST
-const graph = {
-    A: ["B", "C"],
-    B: ["A", "D", "E"],
-    C: ["A", "F"],
-    D: ["B"],
-    E: ["B"],
-    F: ["C"]
-};
-
-const result = BFS(graph , "A");
-
-console.log(result);
-*/

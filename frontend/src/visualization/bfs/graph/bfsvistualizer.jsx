@@ -1,5 +1,5 @@
 
- import React from 'react'
+import React from 'react'
 import bfs from '../../../algorithms/bfs'
 
 /* For edge (SVG)  */
