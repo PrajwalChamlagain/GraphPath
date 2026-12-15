@@ -1,0 +1,15 @@
+
+.explore-page {
+  display: block;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 40px 32px;
+  background: #fcf8f3;
+}
+
+@media (max-width: 768px) {
+  .explore-page {
+    padding: 24px 14px;
+  }
+}

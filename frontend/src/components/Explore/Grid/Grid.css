@@ -1,16 +1,18 @@
 
 .grid-container {
   width: 100%;
-  max-width: 900px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 0;
+  box-sizing: border-box;
   user-select: none;
+  touch-action: none;
 }
 
 .pathfinding-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 7px;
+  gap: 8px;
   width: 100%;
   aspect-ratio: 1 / 1;
 }
@@ -20,63 +22,57 @@
   min-height: 0;
   aspect-ratio: 1 / 1;
 
-  background-color: #f3eaf7;
-  border: 1.5px solid #c9b8d7;
-  border-radius: 11px;
+  background: #f8f1e9;
+  border: 1px solid #e6d9ca;
+  border-radius: 8px;
 
   cursor: pointer;
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    transform 150ms ease;
+    background-color 140ms ease,
+    border-color 140ms ease;
 }
 
 .grid-cell:hover {
-  border-color: #a994c4;
-  background-color: #e9dcf1;
+  background: #eee3f2;
+  border-color: #c7b3d1;
 }
 
 .grid-cell.wall {
-  background-color: #b9a5cb;
-  border-color: #a58ebd;
+  background: #a997ae;
+  border-color: #9983a3;
 }
 
 .grid-cell.visited {
-  background-color: #a8d8ee;
-  border-color: #73b9d8;
+  background: #d9c9e3;
+  border-color: #c3afd0;
 }
 
 .grid-cell.current {
-  background-color: #53a9cf;
-  border-color: #2e85ac;
+  background: #9679aa;
+  border-color: #806393;
 }
 
 .grid-cell.path {
-  background-color: #f5ce63;
-  border-color: #d8ae37;
+  background: #e9c77c;
+  border-color: #d7b464;
 }
 
 .grid-cell.start {
-  background-color: #4caf70;
-  border-color: #328a55;
+  background: #83ae8b;
+  border-color: #709c78;
 }
 
 .grid-cell.end {
-  background-color: #e16d6d;
-  border-color: #bd4f4f;
+  background: #ce8580;
+  border-color: #b96f6a;
 }
 
-@media (max-width: 600px) {
-  .grid-container {
-    padding: 12px;
-  }
-
+@media (max-width: 700px) {
   .pathfinding-grid {
-    gap: 4px;
+    gap: 5px;
   }
 
   .grid-cell {
-    border-radius: 6px;
-    border-width: 1px;
+    border-radius: 5px;
   }
 }

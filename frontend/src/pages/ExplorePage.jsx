@@ -1,9 +1,11 @@
-import Grid from "../components/Explore/Grid/Grid";
+
+import BFSGrid from "../visualization/bfs/grid/bfsgrid";
+import "./ExplorePage.css";
 
 function ExplorePage() {
   return (
     <main className="explore-page">
-      <Grid />
+      <BFSGrid />
     </main>
   );
 }
