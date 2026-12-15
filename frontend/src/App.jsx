@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import StackImplementation from "./pages/stackimplementation";
 import LinkedListImplementation from "./pages/LinkedListImplementation";
-import Bfsvistualizer from "./visualization/bfs/bfsVistualizer";
+import QueueImplementation from "./pages/QueueImplementation";
 export default function App() {
   return (
     <BrowserRouter>
@@ -11,7 +11,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/stack" element={<StackImplementation />} />
         <Route path="/linked-list" element={<LinkedListImplementation />}/>
-        <Route path="/bfs" element={<Bfsvistualizer />} />
+        <Route path="/queue" element={<QueueImplementation/>}></Route>
       </Routes>
     </BrowserRouter>
   );

@@ -1,9 +1,9 @@
 
-/* import React from 'react'
+ import React from 'react'
 import bfs from '../../algorithms/bfs'
 
 /* For edge (SVG)  */
-/*
+
 function Edge({x1, y1 , x2 , y2})
 {
     return (
@@ -19,7 +19,6 @@ function Edge({x1, y1 , x2 , y2})
     )
 
 }
-
 
 function Node({value})
 {
@@ -62,12 +61,10 @@ function Bfsvistualizer() {
   return (
     <>
         <div className = "relative w-[650px] h-[250px]">
-            <svg
+        {/*TO DO : vistualize the graph traversal and dynamically handling the vertex and edges  */}
         </div>
     </>
   )
 }
 
 export default Bfsvistualizer
-
-*/
