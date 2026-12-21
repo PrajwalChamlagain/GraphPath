@@ -1,0 +1,232 @@
+.dfs-graph-workspace {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  color: #403832;
+}
+
+.dfs-graph-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.dfs-graph-eyebrow {
+  color: #9a8277;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.dfs-graph-header h1 {
+  margin: 9px 0 5px;
+  color: #403832;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 650;
+  letter-spacing: -1px;
+}
+
+.dfs-graph-header p {
+  margin: 0;
+  color: #93877f;
+  font-size: 14px;
+}
+
+.dfs-graph-badge {
+  padding: 9px 13px;
+  border: 1px solid #e9dfd5;
+  border-radius: 8px;
+  color: #8b766b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.dfs-graph-panel {
+  padding: 24px;
+  border: 1px solid #eee5db;
+  border-radius: 16px;
+  background: #fffdfa;
+  box-shadow: 0 8px 30px rgba(75, 56, 40, 0.035);
+}
+
+.dfs-graph-toolbar,
+.dfs-graph-actions,
+.dfs-graph-speed,
+.dfs-graph-footer,
+.dfs-graph-legend,
+.dfs-graph-legend span {
+  display: flex;
+  align-items: center;
+}
+
+.dfs-graph-toolbar,
+.dfs-graph-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.dfs-graph-toolbar {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f0e9e1;
+}
+
+.dfs-graph-actions {
+  gap: 9px;
+}
+
+.dfs-graph-run,
+.dfs-graph-reset {
+  min-height: 39px;
+  padding: 0 16px;
+  border: 1px solid #725b82;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.dfs-graph-run {
+  background: #725b82;
+  color: white;
+}
+
+.dfs-graph-run:hover:not(:disabled) {
+  background: #604a70;
+}
+
+.dfs-graph-run:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dfs-graph-reset {
+  border-color: #e9e0d7;
+  background: transparent;
+  color: #85766c;
+}
+
+.dfs-graph-reset:hover {
+  background: #f7f1ea;
+}
+
+.dfs-graph-speed {
+  gap: 12px;
+  color: #887c73;
+  font-size: 11px;
+}
+
+.dfs-graph-speed input {
+  width: 115px;
+  accent-color: #826b91;
+  cursor: pointer;
+}
+
+.dfs-graph-canvas {
+  width: 100%;
+  padding: 22px 0;
+}
+
+.dfs-graph-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dfs-graph-edge {
+  stroke: #d7cfc7;
+  stroke-width: 3;
+}
+
+.dfs-graph-node-circle {
+  fill: #fffdfa;
+  stroke: #c9b9d1;
+  stroke-width: 3;
+  transition: fill 200ms ease, stroke 200ms ease;
+}
+
+.dfs-graph-node-circle.visited {
+  fill: #d7c7e1;
+  stroke: #a78bb8;
+}
+
+.dfs-graph-node-circle.active {
+  fill: #e9c77c;
+  stroke: #c29d4f;
+}
+
+.dfs-graph-node text {
+  fill: #403832;
+  font-size: 17px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.dfs-graph-footer {
+  padding-top: 17px;
+  border-top: 1px solid #f0e9e1;
+}
+
+.dfs-graph-legend {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.dfs-graph-legend span {
+  gap: 7px;
+  color: #887c73;
+  font-size: 11px;
+}
+
+.dfs-graph-legend i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #c9b9d1;
+  border-radius: 50%;
+}
+
+.dfs-graph-legend-unvisited {
+  background: #fffdfa;
+}
+
+.dfs-graph-legend-visited {
+  background: #d7c7e1;
+}
+
+.dfs-graph-legend-active {
+  background: #e9c77c;
+}
+
+.dfs-graph-footer p {
+  margin: 0;
+  color: #887c73;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .dfs-graph-header {
+    align-items: flex-start;
+  }
+
+  .dfs-graph-panel {
+    padding: 14px;
+  }
+
+  .dfs-graph-toolbar,
+  .dfs-graph-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dfs-graph-canvas {
+    padding: 14px 0;
+  }
+}
