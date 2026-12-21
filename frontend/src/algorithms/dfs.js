@@ -1,85 +1,117 @@
-//recursively handles cases
-function DFSrec(adj, visited, s, res) {
-  visited[s] = true;
-  res.push(s);
-  for (let i of adj[s]) {
-    if (!visited[i]) {
-      DFSrec(adj, visited, i, res);
-    }
-  }
-}
-//function to be called for traversal
-//dfs traversal of a graph
-function dfs(adj) {
-  const visited = new Array(adj.length).fill(false);
-  const res = [];
-  DFSrec(adj, visited, 0, res);
-  return res;
-}
-//actual pathfinder
-export default function dfs(grid, start, end) {
+export function depthFirstTraversal(graph, start) {
   const stack = [start];
-  start.isVisited = true;
-
-  const directions = [
-    [-1, 0], //left
-    [1, 0], //right
-    [0, -1], //up
-    [0, 1], //down
-  ];
+  const discovered = new Set([start]);
+  const visited = new Set();
+  const traversal = [];
+  const steps = [];
 
   while (stack.length > 0) {
-    const current = stack[stack.length - 1]; // Peek (last element)
-    stack.pop(); // Actually remove
+    const current = stack.pop();
+    visited.add(current);
+    traversal.push(current);
 
-    if (current === end) {
-      // Reconstruct the path
-      const path = [];
-      let node = end;
-      while (node.previousNode) {
-        path.unshift(node); //works like push in stack
-        node = node.previousNode;
-      }
-      return path;
-    }
-    let unvisitedNeighbor = null;
-    for (const [dr, dc] of directions) {
-      const [nr, nc] = [current.row + dr, current.col + dc]; //agent moving in the neighboring directions (directions to which current node is connected)
-      if (nr >= 0 && nr < grid.length && nc >= 0 && nc < grid[0].length) {
-        const neighbor = grid[nr][nc];
-        if (!neighbor.isWall && !neighbor.isVisited) {
-          neighbor.isVisited = true;
-          neighbor.previousNode = current;
-          unvisitedNeighbor = neighbor;
-          break; // Pick first unvisited, go deep
-        }
+    const neighbors = graph[current] ?? [];
+    for (let index = neighbors.length - 1; index >= 0; index -= 1) {
+      const neighbor = neighbors[index];
+      if (!discovered.has(neighbor)) {
+        discovered.add(neighbor);
+        stack.push(neighbor);
       }
     }
 
-    if (unvisitedNeighbor) {
-      stack.push(unvisitedNeighbor);
-    } else if (current !== start) {
-      // Dead end, backtrack (current already popped)
+    steps.push({
+      current,
+      neighbors,
+      visited: [...visited],
+      stack: [...stack],
+    });
+  }
+
+  return { traversal, steps };
+}
+
+export default function dfs(grid, start, end) {
+  const rows = grid.length;
+  const cols = grid[0]?.length ?? 0;
+  const key = ({ row, col }) => `${row}-${col}`;
+  const startKey = key(start);
+  const endKey = key(end);
+  const stack = [start];
+  const discovered = new Set([startKey]);
+  const previous = new Map([[startKey, null]]);
+  const positions = new Map([[startKey, start]]);
+  const visited = new Set();
+  const traversal = [];
+  const steps = [];
+  const directions = [
+    [-1, 0],
+    [1, 0],
+    [0, -1],
+    [0, 1],
+  ];
+  let found = false;
+
+  while (stack.length > 0) {
+    const current = stack.pop();
+    const currentKey = key(current);
+    visited.add(currentKey);
+    traversal.push(current);
+
+    if (currentKey === endKey) {
+      found = true;
+      steps.push({
+        current,
+        visited: [...visited].map(position => positions.get(position)),
+      });
+      break;
+    }
+
+    for (let index = directions.length - 1; index >= 0; index -= 1) {
+      const [rowOffset, colOffset] = directions[index];
+      const neighbor = {
+        row: current.row + rowOffset,
+        col: current.col + colOffset,
+      };
+
+      if (
+        neighbor.row < 0 ||
+        neighbor.row >= rows ||
+        neighbor.col < 0 ||
+        neighbor.col >= cols ||
+        grid[neighbor.row][neighbor.col].isWall
+      ) {
+        continue;
+      }
+
+      const neighborKey = key(neighbor);
+      if (discovered.has(neighborKey)) continue;
+
+      discovered.add(neighborKey);
+      previous.set(neighborKey, current);
+      positions.set(neighborKey, neighbor);
+      stack.push(neighbor);
+    }
+
+    steps.push({
+      current,
+      visited: [...visited].map(position => positions.get(position)),
+    });
+  }
+
+  const path = [];
+  if (found) {
+    let current = end;
+    while (current !== null) {
+      path.unshift(current);
+      current = previous.get(key(current));
     }
   }
-  return [];//no ptah found
+
+  return {
+    traversal,
+    steps,
+    previous,
+    path,
+    found,
+  };
 }
-// just some test case:
-
-// import assert from "node:assert/strict";
-// import test from "node:test";
-
-// test("visits reachable vertices in depth-first order once", () => {
-//   const graph = [
-//     [1, 2],
-//     [0, 3, 4],
-//     [0, 5],
-//     [1],
-//     [1, 5],
-//     [2, 4],
-//     [7],
-//     [6],
-//   ];
-
-//   assert.deepEqual(dfs(graph), [0, 1, 3, 4, 5, 2]);
-// });
