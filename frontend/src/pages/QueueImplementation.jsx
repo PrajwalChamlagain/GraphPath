@@ -6,34 +6,34 @@ import './QueueImplementation.css';
 
 function QueueImplementation() {
     const queue = useRef(new Queue(5));
-    const [queueArray , setQueueArray] = useState([]);
-    const [inputValue , setInputValue] = useState("");
+    const [queueArray , setQueueArray] = useState([]); // Storing the Input in Queue for displaying it
+    const [inputValue , setInputValue] = useState(""); // Taking out the input
 
 
         const handleEnqueue = () => {
-        if (inputValue.trim() === "") return;
+        if (inputValue.trim() === "") return; // check if the input is empty
 
-        if (queue.current.isFull()) {
+        if (queue.current.isFull()) { // checking if the queue is full or not
                 return;
         }
 
-        queue.current.enqueue(Number(inputValue));
+        queue.current.enqueue(Number(inputValue));//inserting the value
 
         setQueueArray(
             queue.current.arr.slice(0, queue.current.size)
-        );
+        ); // need to render in react
 
     setInputValue("");
 };
 
-        const handleDequeue = () => {
-        const removed = queue.current.dequeue();
+    const handleDequeue = () => {
+        const removed = queue.current.dequeue(); //remove the element from the queue
 
         if (removed === undefined) {
             return;
         }
 
-        setQueueArray(queue.current.arr.slice(0, queue.current.size));
+        setQueueArray(queue.current.arr.slice(0, queue.current.size));//update the array 
 
         console.log("Removed:", removed);
     };
