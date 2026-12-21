@@ -1,5 +1,5 @@
 
-import Queue from "../datastructure/queue.js";
+import Queue from "../datastructure/Queues/queue.js";
 
 function gridBFS(grid, start, end) {
 
@@ -94,14 +94,12 @@ function gridBFS(grid, start, end) {
 
             positions.set(neighborKey, neighbor);
 
-            // Remember where this cell came from
             previous[neighborKey] = current;
 
-            // Add neighbour to queue
+
             queue.enqueue(neighbor);
         }
 
-        // Save the current traversal state
         steps.push({
             current,
             neighbors,

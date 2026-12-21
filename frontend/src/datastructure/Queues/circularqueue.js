@@ -1,8 +1,12 @@
-class Queue {
+
+class CircularQueue {
     constructor(capacity) {
         this.capacity = capacity;
         this.arr = new Array(capacity);
         this.size = 0;
+
+        this.front = 0;
+        this.rear = -1;
     }
 
     isEmpty() {
@@ -19,7 +23,9 @@ class Queue {
             return;
         }
 
-        this.arr[this.size] = value;
+        this.rear = (this.rear + 1) % this.capacity;
+
+        this.arr[this.rear] = value;
         this.size++;
     }
 
@@ -29,14 +35,13 @@ class Queue {
             return;
         }
 
-        const removed = this.arr[0];
+        const removed = this.arr[this.front];
 
-        for (let i = 1; i < this.size; i++) {
-            this.arr[i - 1] = this.arr[i];
-        }
+        this.arr[this.front] = undefined;
+
+        this.front = (this.front + 1) % this.capacity;
 
         this.size--;
-        this.arr[this.size] = undefined;
 
         return removed;
     }
@@ -45,8 +50,9 @@ class Queue {
         if (this.isEmpty()) {
             return -1;
         }
-        return this.arr[0];
+
+        return this.arr[this.front];
     }
 }
 
-export default Queue;
+export default CircularQueue;

@@ -110,59 +110,131 @@
     box-sizing: border-box;
 }
 
-
 .Queue_Elements {
     display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    width: 100%;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
 
-    /* New styling */
-    border: 2px solid #171717;
-    border-radius: 8px;
-    padding: 20px;
-    min-height: 105px;
+    width: 100%;
+    padding: 15px;
     box-sizing: border-box;
 }
 
 .Queue_Item {
+    flex: 0 1 75px;
+    min-width: 0;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
 }
-
-
 .Queue_Pointer {
-    min-height: 45px;
+    height: 35px;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 38px;
-    font-weight: 900;
-    color: #171717;
-    line-height: 1;
+    gap: 5px;
+    font-size: 22px;
+    font-weight: bold;
+    transition: all 0.2s ease;
 }
 
+.frontPointer {
+    color: #22c55e;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
 
+.rearPointer {
+    color: #3b82f6;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.Queue_Item:hover .Queue_Pointer {
+    color: #fbbf24;
+    transform: translateY(-3px);
+}
 .Queue_Box {
-    width: 65px;
-    height: 65px;
+    width: 100%;
+    max-width: 75px;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid #171717;
-    border-radius: 8px;
-    background-color: white;
-    color: #171717;
-    font-size: 20px;
+
+    background-color: #171717;
+    color: #ffffff;
+
+    border: 1px solid #444444;
+    border-radius: 9px;
+
+    font-size: clamp(10px, 1.5vw, 18px);
     font-weight: 600;
+
     box-sizing: border-box;
+    overflow: hidden;
+
+    transition: background-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.Queue_Box:hover {
+    background-color: #333333;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 
+
+.queueHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 25px;
+}
+
+.queueHeader h1 {
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.btmQueue {
+    display: flex;
+    gap: 16px;
+}
+
+.btmQueue button {
+    background-color: #171717;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 10px;
+
+    padding: 10px 22px;
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btmQueue button:hover {
+    background-color: #383838;
+    transform: translateY(-2px);
+}
+
+.btmQueue button:active {
+    transform: translateY(0);
+}
 @media (max-width: 650px) {
     .Queue_Container {
         flex-direction: column;
