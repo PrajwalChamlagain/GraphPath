@@ -232,6 +232,13 @@
     transform: translateY(-2px);
 }
 
+.btmQueue button.selected,
+.btmQueue button.selected:hover {
+    background-color: #16803c;
+    border-color: #16803c;
+    color: #ffffff;
+}
+
 .btmQueue button:active {
     transform: translateY(0);
 }

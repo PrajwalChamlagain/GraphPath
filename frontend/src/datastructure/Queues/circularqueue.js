@@ -1,6 +1,10 @@
 
 class CircularQueue {
     constructor(capacity) {
+        if (!Number.isInteger(capacity) || capacity <= 0) {
+            throw new Error("Queue capacity must be a positive integer");
+        }
+
         this.capacity = capacity;
         this.arr = new Array(capacity);
         this.size = 0;
@@ -53,6 +57,12 @@ class CircularQueue {
 
         return this.arr[this.front];
     }
+    clear() {
+    this.arr = new Array(this.capacity);
+    this.size = 0;
+    this.front = 0;
+    this.rear = -1;
+}
 }
 
 export default CircularQueue;
