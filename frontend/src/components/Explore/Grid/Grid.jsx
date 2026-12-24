@@ -132,6 +132,10 @@ const handlePointerDown = (event, cell) => {
     toggleWall(cell.row, cell.col);
 };
 
+const handlePointerUp = () => {
+  setIsPointerPressed(false);
+};
+
   return (
 
     <div
