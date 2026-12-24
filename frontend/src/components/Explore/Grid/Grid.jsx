@@ -3,7 +3,16 @@ import { useState } from "react";
 import GridCell from "./GridCell";
 import "./Grid.css";
 
-function Grid({grid,setGrid,mode,start,end,setStart,setEnd}) {
+function Grid({
+    grid,
+    setGrid,
+    mode,
+    start,
+    end,
+    setStart,
+    setEnd,
+    isRunning = false,
+}) {
   
   const [isPointerPressed, setIsPointerPressed] = useState(false);
 
@@ -95,7 +104,12 @@ const updateCell = (row, col, updates) => {
         /* CONTROL OF THE GRID  */
 
 const handlePointerDown = (event, cell) => {
+
+    if (isRunning) return;
+
     event.preventDefault();
+
+    // Keep the rest of your existing code...
 
     if (mode === "wall") {
         setIsPointerPressed(true);
@@ -110,14 +124,13 @@ const handlePointerDown = (event, cell) => {
 };
 
   const handlePointerEnter = (event, cell) => {
-    if (!isPointerPressed || mode!=="wall") return;
+
+    if (isRunning || !isPointerPressed || mode !== "wall") {
+        return;
+    }
 
     toggleWall(cell.row, cell.col);
-  };
-
-  const handlePointerUp = () => {
-    setIsPointerPressed(false);
-  };
+};
 
   return (
 

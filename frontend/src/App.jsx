@@ -7,7 +7,6 @@ import LinkedListImplementation from "./pages/LinkedListImplementation";
 import QueueImplementation from "./pages/QueueImplementation";
 import ExplorePage from "./pages/ExplorePage";
 import BFSGrid from "./visualization/bfs/grid/bfsgrid";
-import DFSGrid from "./visualization/dfs/grid/dfsgrid";
 import DFSVisualizer from "./visualization/dfs/graph/dfsvisualizer";
 export default function App() {
   return (
@@ -19,7 +18,6 @@ export default function App() {
         <Route path="/queue" element={<QueueImplementation />} />
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/grid" element={<BFSGrid/>}/>
-        <Route path="/dfs-grid" element={<DFSGrid />} />
         <Route path="/dfs" element={<DFSVisualizer />} />
       </Routes>
     </BrowserRouter>
