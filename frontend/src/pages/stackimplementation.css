@@ -2,36 +2,137 @@
 .stack-page {
   text-align: center;
   padding: 30px;
+  min-height: 100vh;
+  background-color: #f4f7fb;
+  font-family: Arial, sans-serif;
+}
+
+.stack-page h1 {
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.stack-page p {
+  color: #64748b;
 }
 
 .stack-page input {
-  padding: 10px;
+  padding: 12px;
   margin: 10px;
+  width: 200px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
 }
 
 .stack-page button {
-  padding: 10px 20px;
+  padding: 11px 22px;
   margin: 5px;
   cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.stack-page button:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
 }
 
 .stack-box {
   margin: 20px auto;
-  width: 250px;
-  min-height: 200px;
-  border: 2px solid black;
+  width: 270px;
+  min-height: 220px;
+  border: 3px solid #334155;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
   padding: 10px;
-  gap: 5px;
+  gap: 6px;
+  background-color: #e2e8f0;
 }
 
 .stack-item {
   width: 180px;
   padding: 12px;
-  background-color: lightblue;
-  border: 1px solid black;
+  background-color: #93c5fd;
+  border: 1px solid #2563eb;
+  border-radius: 5px;
   font-weight: bold;
+  color: #1e3a8a;
+  animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Capacity bar */
+.capacity-container {
+  width: 270px;
+  height: 12px;
+  background-color: #cbd5e1;
+  border-radius: 10px;
+  margin: 15px auto;
+  overflow: hidden;
+}
+
+.capacity-fill {
+  height: 100%;
+  background-color: #2563eb;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+/* Operation messages */
+.message {
+  font-weight: bold;
+  margin: 15px;
+}
+
+.message.success {
+  color: #15803d;
+}
+
+.message.error {
+  color: #dc2626;
+}
+
+.message.info {
+  color: #2563eb;
+}
+
+/* Operation history */
+.history-box {
+  margin: 25px auto;
+  padding: 15px;
+  max-width: 350px;
+  background-color: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.history-box h3 {
+  text-align: center;
+  color: #1e293b;
+}
+
+.history-box p {
+  padding: 5px;
+  border-bottom: 1px solid #e2e8f0;
 }
