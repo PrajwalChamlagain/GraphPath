@@ -1,4 +1,4 @@
-import Queue from "../datastructure/queue.js"
+import Queue from "../datastructure/Queues/queue"
 
 
                 /*
